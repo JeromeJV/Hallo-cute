@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop-up Glowing Heart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0d0d0d;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Container ng puso na may Pop-up Animation */
+        .heart-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            animation: popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Estilo ng bawat tekstong "I love you" */
+        .text-node {
+            position: absolute;
+            color: #ffb6c1; 
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+            animation: pulse 2s ease-in-out infinite alternate;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- MGA ANIMATION --- */
+
+        /* 1. Pop-up Animation para sa buong puso */
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.1); /* Lumagpas ng kaunti para sa bounce effect */
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 2. Glow / Pulse Animation para sa text */
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+                text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+            }
+            100% {
+                opacity: 1;
+                text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493, 0 0 45px #ff007f;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart"></div>
+
+    <script>
+        const heartContainer = document.getElementById('heart');
+        const textToRepeat = "I love you";
+        const totalNodes = 65; // Dinagdagan para mas siksik ang hugis ng puso
+
+        // Math formula ng Heart Curve
+        for (let i = 0; i < totalNodes; i++) {
+            const t = (i / totalNodes) * 2 * Math.PI;
+            
+            let x = 16 * Math.pow(Math.sin(t), 3);
+            let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+
+            const scale = 16; 
+            const leftPos = 300 + (x * scale);
+            const topPos = 250 - (y * scale); 
+
+            const span = document.createElement('span');
+            span.className = 'text-node';
+            span.innerText = textToRepeat;
+            span.style.left = `${leftPos}px`;
+            span.style.top = `${topPos}px`;
+
+            // Ikabit sa container
+            heartContainer.appendChild(span);
+        }
+    </script>
+</body>
+</html>
